@@ -1,0 +1,51 @@
+{
+  "name": "Elfmeter-König 3D",
+  "short_name": "Elfmeter-König",
+  "description": "Elfmeter und Freistöße der AH Workerszell: Zehn Schüsse gegen Maurer, Gefängniswärter, Landwirt oder Metzger.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffd322",
+  "theme_color": "#0d0d0d",
+  "categories": [
+    "games",
+    "sports"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "bild-hoch.jpg",
+      "sizes": "624x1216",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Elfmeter-König"
+    },
+    {
+      "src": "bild-quer.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Elfmeter-König"
+    }
+  ]
+}
