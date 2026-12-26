@@ -313,7 +313,7 @@ body:has(.sheet:not([hidden])) #aufruf{top:max(10px,env(safe-area-inset-top))}
     <p class="ab"><b>Krankenwagen:</b> Meistens rappelt sich der Torwart nach einem Feuerschuss oder Fassl-Treffer selber wieder auf. Nur selten wird er abgeholt. Zum nächsten Schuss ist er dann mit Verband zurück.</p>
     <p class="ab"><b>Robbi</b> ist der Rasenmäher-Roboter vom Platzwart. Manchmal läuft er mitten im Schuss durchs Bild, samt Spieler an der Leine. Flache Bälle schnappt er sich, also drüberschießen.</p>
     <p class="ab"><b>Punkte</b> gibt es für jedes Tor:</p><dl><dt>100</dt><dd>für das Tor selbst</dd><dt>+50</dt><dd>für einen Schuss in den Winkel</dd><dt>+75</dt><dd>für ein Freistoßtor</dd><dt>+50</dt><dd>für ein Tor bei Föhnsturm</dd><dt>+50</dt><dd>wenn der Torwart gerade einen Trick macht</dd><dt>+25</dt><dd>mehr für jedes weitere Tor in Folge, höchstens 100</dd><dt>+20</dt><dd>für jedes Bier, das der Torwart intus hat</dd><dt>+4</dt><dd>für jedes Zehntel Promille, mit dem du triffst</dd><dt>×2</dt><dd>zählt der letzte Schuss, also doppelt</dd></dl>
-    <p class="ab"><b id="vnr">Version 2.4</b> vom 25. Dezember 2026. Neu: Oben im Startbild wählst du jetzt Männer, Frauen oder Kinder. Im Kindermodus gibt es Limo statt Bier, und das Treffen ist leichter. Mit dem Kreuz links oben steigst du aus einem Spiel aus. Beim dritten Mal am Tag verletzt du dich und musst zwei Stunden pausieren. Die grüne Zahl zeigt, wie viele andere gerade online sind. In der Wochentabelle steht jetzt eine Wochenbilanz, und ab 18. Januar kommt ein Überraschungsgast. Behoben: Das Lenkrad vom Ingenieur ist vor dem Tor, und das Podest zeigt immer den richtigen Platz.</p><p class="ab">Du hast zehn Schüsse, sechs Elfmeter und vier Freistöße. Der Torwart merkt sich, wohin du schießt, und wird mit jedem Schuss wacher.</p>
+    <p class="ab"><b id="vnr">Version 2.5</b> vom 26. Dezember 2026. Neu: Kein Gadget trifft mehr automatisch. Das Fassl bricht meistens durch, aber wenn der Torwart richtig steht, hält er es. Auch Freibier und Ablenkung sind jetzt schlagbar. Das gilt im Einzelspiel, zu zweit und im Stechen.</p><p class="ab">Du hast zehn Schüsse, sechs Elfmeter und vier Freistöße. Der Torwart merkt sich, wohin du schießt, und wird mit jedem Schuss wacher.</p>
   </details></div>
   <div class="zeile" style="align-items:center"><span>Anstoß</span><span class="hand" id="zeit"></span><label id="fl"><input type="checkbox" id="flut" role="switch">Flutlicht</label></div>
   <fieldset id="qw"><legend>Grafik</legend><label><input type="radio" name="q" value="auto"><span>Automatisch</span></label><label><input type="radio" name="q" value="hoch"><span>Hoch</span></label><label><input type="radio" name="q" value="flott"><span>Flüssig</span></label></fieldset>
@@ -376,8 +376,8 @@ const KKORK=(k='',a='#e8262f',b='#a50f1a')=>{let d='';for(let i=0;i<42;i++){cons
 const GAD=[
  {id:'ziel',n:'Zielwasser',c:1,p:.4,t:'Das Fadenkreuz steht bombenfest.'},
  {id:'schaum',n:'Schaum',c:2,p:.3,t:'Der Torwart sieht nichts und muss raten.'},
- {id:'frei',n:'Freibier',c:2,p:0,t:'Er springt diesmal zu spät, danach macht ihn das Bier stärker.'},
- {id:'fass',n:'Fassl',c:3,p:.5,t:'Fliegt flach, aber durch Mann und Mauer.'},
+ {id:'frei',n:'Freibier',c:2,p:0,t:'Er reagiert diesmal später, danach macht ihn das Bier stärker.'},
+ {id:'fass',n:'Fassl',c:3,p:.5,t:'Fliegt flach und bricht meistens durch. Steht der Torwart richtig, hält er es trotzdem.'},
  {id:'brezn',n:'Brezn',c:1,p:0,t:'Sofort wieder nüchtern: Promille auf null.'}];
 const IC={
  ziel:'<path d="M9 4h14l-2 24H11z" fill="#bfe3ee" stroke="#1b2a2f" stroke-width="2"/><path d="M10 13h12l-1.300 13h-9.400z" fill="#f4b223"/><circle cx="16" cy="19" r="4.500" fill="none" stroke="#d6402b" stroke-width="2"/><path d="M16 12v14M9 19h14" stroke="#d6402b" stroke-width="1.500"/>',
@@ -893,10 +893,10 @@ function flight(x,y,p,g){
 }
 function dive(pl,f,g,e,late=0,b=0){
   let x,y,s;
-  if(g=='lock'&&Math.random()<.8){x=LOCKS*(.45+Math.random()*.4);y=.12+Math.random()*.4;s=-.05}
+  if(g=='lock'&&Math.random()<.47){x=LOCKS*(.45+Math.random()*.4);y=.12+Math.random()*.4;s=-.05}
   else if(pl.read){x=f.x+(Math.random()-.5)*.11;y=f.y+(Math.random()-.5)*.11;s=.105}
   else{[x,y]=ZONE[pl.z];x+=(Math.random()-.5)*.2;s=-.06}
-  if(g=='frei')s+=.36;s-=.016*wut();
+  if(g=='frei')s+=.215;if(g=='fass'&&MAU)s+=.12;s-=.016*wut();
   s+=late+(kind()&&!DUO?.045:0);if(pl.read&&!late)s-=.022*b;if(e&&(e.k=='hammer'||e.k=='pfusch'))s+=e.k=='pfusch'?.12:.06;if(e&&e.k=='pfusch'){x*=.72;y*=.78}
   if(e){s+=TRAEG[e.k]||0;if(e.k=='senf')x*=.62}if(e&&(e.k=='seite'||e.k=='heu')){s+=.07;if(x*e.s>.2)x=pl.read?.2*e.s:-.7*e.s*(Math.random()<.5)}
   if(e&&e.k=='tarn')x=clamp(x,e.m-.52,e.m+.52);
@@ -918,7 +918,8 @@ function kpose(d,t){ // t: Sekunden seit Ballkontakt
   return o;
 }
 const seg=(p,a,b)=>{const vx=b[0]-a[0],vy=b[1]-a[1],u=clamp(((p[0]-a[0])*vx+(p[1]-a[1])*vy)/(vx*vx+vy*vy||1),0,1);return Math.hypot(p[0]-a[0]-u*vx,p[1]-a[1]-u*vy)};
-function judge(f,d,g,e,u=0){
+const FASSW=.82,FASSC=.95,fassFest=f=>{const q=Math.sin(f.x*127.1+f.y*311.7+f.p*74.7)*43758.5;return q-Math.floor(q)>FASSW};
+function judge(f,d,g,e,u=0){if(g=='fass'&&(f.p<.55||fassFest(f)))g='fassl';
   const b=[f.x,f.y],ax=Math.abs(f.x);
   const o=kpose(d,f.T),w=.014*(d.b||0),hit=Math.min(seg(b,o.a1,o.a1),seg(b,o.a2,o.a2))<.145+w||seg(b,o.n,o.h)<.14+w||seg(b,o.hd,o.hd)<.13+w||seg(b,o.h,o.f1)<.09+w||seg(b,o.h,o.f2)<.09+w;
   if((ax>1.06)||f.y>1.07)return'out';
@@ -929,7 +930,7 @@ function judge(f,d,g,e,u=0){
     e.k=='klo'?dx<.25&&f.y<.9&&'loo':e.k=='tunnel'?[-1,0,1].some(i=>Math.abs(f.x-i*.62)<.18&&f.y<digs(u,i,e.f||0)+.03)&&'con':e.k=='estrich'||e.k=='senf'?f.y<.4&&'stuck':e.k=='sau'?dx<.27&&f.y<.75&&'sau':e.k=='kran'?dx<.21&&f.y>.05&&'save':e.k=='schlaf'?dx<.27&&f.y<leap(e,u)+.46&&f.y>leap(e,u)-.06&&'dog':e.k=='schleuse'?dx>GAP-.045&&'bars':e.k=='mauer'?f.y<.8&&[-1,0,1].some(i=>Math.abs(f.x-o-i*.6)<.16)&&'con':0;
     if(h)return g=='fass'?'burst':h}
   if(hit&&f.hot)return'burst';
-  if(hit&&!gone(e))return g=='fass'&&f.p>=.55?'burst':'save';
+  if(hit&&!gone(e))return'save';
   return'goal';
 }
 
@@ -1104,7 +1105,7 @@ $('bail').onclick=()=>{if(ph=='haft'&&P().caps>0){P().caps--;au();SND.keys();fre
 
 $('gad').onclick=e=>{if(HANDTW)return gWahl(e);const b=e.target.closest('button');if(!b||b.disabled||ph!='aim'||hold)return;au();const g=GAD.find(g=>g.id==b.dataset.g),p=P();
   if(g.id=='gegen')return still?gegenTrick():kontert()&&p.caps>=g.c&&gagGegen();
-  if(g.id=='brezn'){p.caps-=g.c;if(!still){SND.clink();return gagLos('brezn',()=>{p.prom=0})}p.prom=0;tip(g.t)}else{gad=gad==g.id?null:g.id;LT=now();if(gad&&!still&&GAGD[gad]&&gagSah!=gad+p.shots.length){gagSah=gad+p.shots.length;SND.clink();return gagLos(gad)}tip(gad?g.id=='lock'?DUO?'Klebt dem Torwart beim Anlauf vor den Augen':`Er springt ${LOCKS<0?'nach links':'nach rechts'}, also schieß ${LOCKS<0?'rechts':'links'}`:g.t:EX?exTip():ev&&trH()||(MAU?'Seitlich loswischen gibt Drall':HINT))}
+  if(g.id=='brezn'){p.caps-=g.c;if(!still){SND.clink();return gagLos('brezn',()=>{p.prom=0})}p.prom=0;tip(g.t)}else{gad=gad==g.id?null:g.id;LT=now();if(gad&&!still&&GAGD[gad]&&gagSah!=gad+p.shots.length){gagSah=gad+p.shots.length;SND.clink();return gagLos(gad)}tip(gad?g.id=='lock'?DUO?'Klebt dem Torwart beim Anlauf vor den Augen':`Er schielt ${LOCKS<0?'nach links':'nach rechts'}, also schieß lieber ${LOCKS<0?'rechts':'links'}`:g.t:EX?exTip():ev&&trH()||(MAU?'Seitlich loswischen gibt Drall':HINT))}
   SND.clink();hud()};
 let zP=performance.now()/1000,zS=zP,zV=1;const now=()=>{const p=performance.now()/1000;zS+=(p-zP)*zV;zP=p;return zS},tempoSet=v=>{now();zV=v};
 function sway(){
@@ -1138,7 +1139,7 @@ function result(){
   if(r=='burst'&&ev&&ev.k=='schleuse'){SND.clang();bits(['#aeb9bd','#5e6a70'])}
   const bt={schleuse:'Gitter gesprengt!',mauer:'Alle neune!',schlaf:'Platz, Hasso!',brot:'Abgeräumt!',estrich:'Durchgepflügt!',klo:'Häusl versenkt!',tunnel:'Alle neune!',heu:'Durchs Heu!',traktor:'Abgeschleppt!',kuh:'Kuhflucht!',huehner:'Hühnerflucht!',melk:'Milchsee!',lasso:'Wurst gerissen!',kuehl:'Tür eingedrückt!',sau:'Sau durchs Dorf!',senf:'Senf dazu!',zwoelf:'Kessel leer!'};
   if(f.hot&&ok){SND.boom();buzz([200,60,120]);bits(['#ffd35a','#ff8a1f','#e2402a'],16)}
-  const erg=f.hot||trf||shot.hurt?'':ergT(ev,r,ok&&!(r=='goal'&&(win||shot.art))),txt=erg&&(!ok||r=='burst'||!win&&!shot.art)?erg:{goal:f.hot?'Feuertor!':trf?'Volltreffer!':shot.art=='innenpfosten'?'Innenpfosten!':shot.art=='innenlatte'?'Unterkante Latte!':shot.art=='ruecken'?'Vom Torwart rein!':shot.art=='abge'?'Durchgerutscht!':win?'Winkel!':ev&&ev.k=='zu'?'Durchs Loch!':MAU?shot.abg?'Abgefälscht!':shot.mb=='unter'?'Unter der Mauer!':Math.abs(f.dr)>.25&&shot.mb=='neben'?'Um die Mauer!':'Freistoßtor!':ev&&ev.k=='kuh'&&shot.tun?'Unter der Kuh!':'Tor!',burst:f.hot?'Weggeballert!':thru?'Durchbruch!':ev&&(!VORN[ev.k]||shot.weg)&&bt[ev.k]||(MAU&&shot.mh.some(q=>q[4])?'Mauer gesprengt!':'Durchgezapft!'),block:MAU?MBL[MAU.k][0]:'',trak:'Blechschaden!',kuh:'Muuuh!',huhn:'Federvieh!',lasso:'Eingefangen!',tuer:'Tür zu!',sau:'Schweinsgalopp!',wall:ev&&ev.k=='heu'?'Im Heu gelandet!':'An die Wand!',mix:ev&&ev.k=='melk'?'Milchkanne!':ev&&ev.k=='zwoelf'?'Wurstkessel!':'Betonmischer!',loo:'Besetzt!',mow:r=='mow'&&shot.mow.who=='robbi'?'Apportiert!':'Gassigeher!',stuck:ev&&ev.k=='senf'?'Klebt im Senf!':'Steckt im Beton!',dog:'Hasso hat ihn!',bars:'Gitter zu!',con:'Häftling hält!',save:shot.teil=='gabel'?'Aufgespießt!':ev&&ev.k=='schinken'&&shot.teil=='hand'?'Schinken hält!':'Gehalten!',post:shot.art=='latte'?'Latte!':'Pfosten!',out:f.y>1.07?'Drüber!':'Vorbei!'}[r];
+  const erg=f.hot||trf||shot.hurt?'':ergT(ev,r,ok&&!(r=='goal'&&(win||shot.art))),txt=shot.g=='fass'&&r=='save'?'Fassl gehalten!':erg&&(!ok||r=='burst'||!win&&!shot.art)?erg:{goal:f.hot?'Feuertor!':trf?'Volltreffer!':shot.art=='innenpfosten'?'Innenpfosten!':shot.art=='innenlatte'?'Unterkante Latte!':shot.art=='ruecken'?'Vom Torwart rein!':shot.art=='abge'?'Durchgerutscht!':win?'Winkel!':ev&&ev.k=='zu'?'Durchs Loch!':MAU?shot.abg?'Abgefälscht!':shot.mb=='unter'?'Unter der Mauer!':Math.abs(f.dr)>.25&&shot.mb=='neben'?'Um die Mauer!':'Freistoßtor!':ev&&ev.k=='kuh'&&shot.tun?'Unter der Kuh!':'Tor!',burst:f.hot?'Weggeballert!':thru?'Durchbruch!':ev&&(!VORN[ev.k]||shot.weg)&&bt[ev.k]||(MAU&&shot.mh.some(q=>q[4])?'Mauer gesprengt!':'Durchgezapft!'),block:MAU?MBL[MAU.k][0]:'',trak:'Blechschaden!',kuh:'Muuuh!',huhn:'Federvieh!',lasso:'Eingefangen!',tuer:'Tür zu!',sau:'Schweinsgalopp!',wall:ev&&ev.k=='heu'?'Im Heu gelandet!':'An die Wand!',mix:ev&&ev.k=='melk'?'Milchkanne!':ev&&ev.k=='zwoelf'?'Wurstkessel!':'Betonmischer!',loo:'Besetzt!',mow:r=='mow'&&shot.mow.who=='robbi'?'Apportiert!':'Gassigeher!',stuck:ev&&ev.k=='senf'?'Klebt im Senf!':'Steckt im Beton!',dog:'Hasso hat ihn!',bars:'Gitter zu!',con:'Häftling hält!',save:shot.teil=='gabel'?'Aufgespießt!':ev&&ev.k=='schinken'&&shot.teil=='hand'?'Schinken hält!':'Gehalten!',post:shot.art=='latte'?'Latte!':'Pfosten!',out:f.y>1.07?'Drüber!':'Vorbei!'}[r];
   buzz(ok?[40,40,120]:60);speak(ok?txt.replace('!','')+'! Tor für '+p.name+'!':txt);
   call(txt,ok?GOLD:CH);
   rede=!!f.hot||now()-sT>5&&Math.random()<.35;if(rede)say(rnd(!f.hot&&!ok&&ergT(ev,r)&&ERG[ev.k].s?ERG[ev.k].s:ok&&!f.hot&&ev&&ERG[ev.k]&&ERG[ev.k].g?ERG[ev.k].g:ok&&f.hot?['I siech lauter Sterndal …','Wer hat’s Liacht ausgmacht?','War des da Zug nach Eichstätt?','Samma scho dahoam?']:ok&&thru?(ev.k=='heu'?['Des ganze Heu!','Auf d’ Streu mit eam!']:['Mei schöne Wand!','Des zahlst du!']):r=='block'?MBL[MAU.k].slice(1):r=='trak'?['Mei Bulldog!','An Lack zahlst fei du!']:r=='kuh'?['Liesl, bist brav!','De gibt heit saure Milli.']:r=='huhn'?['De Berta hod’n!','Des gibt a Frikassee … Schmarrn!']:r=='tuer'?['Tür zua, hob i g’sogt!','Bleibt frisch da drin.']:r=='lasso'?['Hob di!','An da Wurscht kimmt koana vorbei.']:r=='sau'?['Brave Sau!','Mir zwoa san unschlagbar!']:ok&&ev&&(ev.k=='melk'||ev.k=='zwoelf')?['Hob i wos verpasst?','Zählt ned, i war beschäftigt!']:ok&&ev&&(ev.k=='brot'||ev.k=='zu')?['Hob i was verpasst?','Zählt ned, i hab Pause!','Mit voim Mund sog i nix.']:ok&&ev&&ev.k=='schlaf'?['Chrrr … wos is? Tor?','I hab ned g’schlafa!']:r=='wall'?(ev.k=='heu'?['Woach g’landt, gell!','Den findst nia mehr.']:['Maurerhandwerk, gell!','Steht wia a Oans.','Da Mörtel hoit.']):r=='mix'?(ev.k=='melk'?['Obacht, mei Milli!','Jetz is Butter.']:ev.k=='zwoelf'?['Obacht, mei Kessel!','Ned in d’ Suppn!']:['Obacht, mei Mischer!','Der hoit besser wia i.']):r=='stuck'?(ev.k=='senf'?['Süaßer Senf, a Hund!','Der bappt.']:['Den grab i dir ned aus.','Mei schöner Estrich!']):r=='dog'?['Braver Hasso! Leckerli!','Hasso, aus! … Na, behoit’n.']:r=='bars'?['Besuchszeit is vorbei.','Zua is zua.']:r=='mow'?['Braver Robbi! Aus! … Robbi, aus!','Mein neuer Verteidiger.','Der kriagt a Leckerli Strom.']:r=='loo'?['He! I sitz do herin!','Ned schütteln, um Gotts wuin!']:r=='con'?['A Tag Strafnachlass!','Guada Mann, Nummer 13.']:ok?TW[G.k].goal:r=='save'?TW[G.k].save:TW[G.k].miss),1);
@@ -1889,7 +1890,7 @@ function verlauf(s){WA=WIND;WS=strahlAn();
   const mitTw=!gone(ev)&&!['wall','mix','loo','bars','con','dog','stuck','sau'].includes(s.res);
   if(r=='burst'&&mitTw&&!(ev&&bricked(f.x,f.y,ev)))r='save';
   s.fang=false;s.kon=null;s.mh=[];s.abg=0;s.heb=0;if(ev&&ev.k=='dackel'){ev.dx=DAX.x;ev.dz=f.x*M;ev.du=u0}s.weg=0;s.wt=null;s.mb='';let vt=0,mt_=0;const mz=MAU?MAU.l.reduce((a,m)=>a+m.z,0)/MAU.n:0;
-  let hind=['wall','mix','loo','bars','con','dog','stuck','sau','burst'].includes(r);const zc=r=='stuck'?.95:r=='loo'||r=='mix'?.7:r=='wall'?.3:.42,wucht=f.hot||s.g=='fass'&&f.p>=.55;
+  let hind=['wall','mix','loo','bars','con','dog','stuck','sau','burst'].includes(r);const zc=r=='stuck'?.95:r=='loo'||r=='mix'?.7:r=='wall'?.3:.42,wucht=f.hot||s.g=='fass'&&f.p>=.55&&!fassFest(f);
   let T=null,drin=false,tG=null,kon=null,art='',fang=false,kz=0,caps=null,alt=null,ct=-1,sx0=0,mp=0,ab_=0,nah=9;
   const merk=t=>{if(KN.length<14)KN.push([t,p[0],p[1],p[2]])};
   for(let n=0;n<PN*SUB;n++){const t=n*PH_;
@@ -1937,12 +1938,12 @@ function verlauf(s){WA=WIND;WS=strahlAn();
       if(B.t<0){const hand=B.art=='hand'||B.art=='gabel',erst=T==null,N=B.N;
         if(hand&&erst){N[2]+=.75;const l=Math.hypot(...N);for(let i=0;i<3;i++)N[i]/=l} // Handflächen zeigen zum Ball
         const V=Math.hypot(...v),c=(v[0]-B.v[0])*N[0]+(v[1]-B.v[1])*N[1]+(v[2]-B.v[2])*N[2];
-        if(erst&&c<0&&wucht){r='burst';T=t;kon='tw';s.stoss=V;s.gl=0;for(let i=0;i<3;i++)v[i]*=.84}
+        if(erst&&c<0&&(f.hot||s.g=='fass'&&f.p>=.55&&-(v[0]*N[0]+v[1]*N[1]+v[2]*N[2])/V<(MAU?.985:FASSC))){r='burst';T=t;kon='tw';s.stoss=V;s.gl=0;for(let i=0;i<3;i++)v[i]*=.84}
         else if(c<0){const e=hand?.22:B.art=='leib'?.26:.38,rb=hand?.34:.16,cos=-(v[0]*N[0]+v[1]*N[1]+v[2]*N[2])/V,vt=[0,1,2].map(i=>v[i]-B.v[i]-c*N[i]);
           for(let i=0;i<3;i++){v[i]-=(1+e)*c*N[i]+rb*vt[i];p[i]+=B.N[i]*Math.max(0,-B.t)*(erst?1:.6)}
           w[0]=w[0]*.4+(z1-.5)*16-v[2]*2;w[1]=w[1]*.4+(z2-.5)*22;w[2]=w[2]*.4+(z1-.5)*16+v[0]*2;if(-c>1)merk(t+PH_);
           if(erst&&B.art=='gabel'){hind=true;r='save'}
-          if(erst){T=t;kon='tw';s.stoss=V;s.gl=clamp(1-cos,0,1);s.teil=B.art;fang=B.art=='gabel'||(hand||B.art=='leib')&&cos>.8&&V<(Math.abs(d.x)<.26?FANGM:FANGS);if(hand&&!fang&&cos>.55){v[0]+=sg*(.8+1.6*z1);v[1]+=f.y>.55?1.1+z2:.5+z2*.8}}
+          if(erst){T=t;kon='tw';s.stoss=V;s.gl=clamp(1-cos,0,1);s.teil=B.art;fang=B.art=='gabel'||s.g!='fass'&&(hand||B.art=='leib')&&cos>.8&&V<(Math.abs(d.x)<.26?FANGM:FANGS);if(hand&&!fang&&cos>.55){v[0]+=sg*(.8+1.6*z1);v[1]+=f.y>.55?1.1+z2:.5+z2*.8}}
           else{if(-c>1.2)ab.push([t,-c,p[0],p[2],'tw']);if(kon=='alu'&&-c>.8)art='ruecken'}}}}
 
     // Schütze: steht er im Weg, prallt der Ball an ihm ab
@@ -3445,7 +3446,7 @@ Object.assign(IC,{lock_baecker:'<path d="M4 15c0-8 5-13 12-13s12 5 12 13" fill="
  lock_jaeger:'<path d="M11 14C7 8 7 2 9.500 2S14 8 14 13M21 14c4-6 4-12 1.500-12S18 8 18 13" fill="#a07a52" stroke="#1b2a2f" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="20" rx="9" ry="8.500" fill="#a07a52" stroke="#1b2a2f" stroke-width="2"/><circle cx="12.500" cy="18.500" r="1.700" fill="#1b2a2f"/><circle cx="19.500" cy="18.500" r="1.700" fill="#1b2a2f"/><path d="M14.500 22h3L16 23.500z" fill="#c9746a"/><path d="M14.500 25h3v2.500h-3z" fill="#fff" stroke="#1b2a2f" stroke-width="1"/>',
  lock_metzger:'<path d="M5 14c0-6 5-9 11-9s11 3 11 9-4 11-11 11S5 20 5 14z" fill="#8a5a33" stroke="#1b2a2f" stroke-width="2"/><path d="M6 8L3 18l5 1zM26 8l3 10-5 1z" fill="#5f3c20" stroke="#1b2a2f" stroke-width="1.800" stroke-linejoin="round"/><circle cx="12" cy="13" r="1.600" fill="#1b2a2f"/><circle cx="20" cy="13" r="1.600" fill="#1b2a2f"/><ellipse cx="16" cy="17" rx="2.600" ry="1.800" fill="#1b2a2f"/><path d="M4 24q6-5 12 0t12 0" fill="none" stroke="#1b2a2f" stroke-width="6.500" stroke-linecap="round"/><path d="M4 24q6-5 12 0t12 0" fill="none" stroke="#f3ddd0" stroke-width="3.800" stroke-linecap="round"/>'});
 function gadKarten(k=G.k){
-  const l=LOCK[k],g=GEGEN[k];GAD.splice(0,GAD.length,{id:'ziel',n:'Zielwasser',c:1,p:.4,t:'Das Fadenkreuz steht bombenfest'},{id:'lock',n:l.n,c:2,p:0,t:l.t},{id:'gegen',n:g.n,c:2,p:0,t:g.t},{id:'frei',n:'Freibier',c:2,p:0,t:'Er springt diesmal zu spät, danach macht ihn das Bier stärker'},{id:'fass',n:'Fassl',c:3,p:.5,t:'Fliegt flach, aber durch Mann und Mauer'},{id:'brezn',n:'Brezn',c:1,p:0,t:'Sofort wieder nüchtern: Promille auf null'});
+  const l=LOCK[k],g=GEGEN[k];GAD.splice(0,GAD.length,{id:'ziel',n:'Zielwasser',c:1,p:.4,t:'Das Fadenkreuz steht bombenfest'},{id:'lock',n:l.n,c:2,p:0,t:l.t},{id:'gegen',n:g.n,c:2,p:0,t:g.t},{id:'frei',n:'Freibier',c:2,p:0,t:'Er reagiert diesmal später, danach macht ihn das Bier stärker'},{id:'fass',n:'Fassl',c:3,p:.5,t:'Fliegt flach und bricht meistens durch. Steht der Torwart richtig, hält er es trotzdem'},{id:'brezn',n:'Brezn',c:1,p:0,t:'Sofort wieder nüchtern: Promille auf null'});
   IC.lock=IC['lock_'+k];IC.gegen=IC['gegen_'+k];kartenBau(GAD.map(g=>({id:g.id,n:g.n,c:g.c,i:IC[g.id]})));for(const n of{maurer:['semmel'],waerter:[],landwirt:['schwein','schweinbein'],metzger:['hund','hundkopf','hundvorn','hundhint','hundrute','wurst'],feuerwehr:['katze','busch'],jaeger:['hase'],weihnacht:[],oma:[],schiri:[],robo:[],claude:[],baecker:[],ingenieur:[]}[k])setTimeout(()=>modell(n),2600+Math.random()*900)}
 LOCK.claude={...LOCK.robo,t:'Robine ist die Schwester vom Robbi, da kommt Claude ins Schwärmen',s:['Eine Kollegin!','Moment, ich schreib ihr kurz.']};GEGEN.claude={...GEGEN.robo,t:'Waldi zieht den Stecker, und Claude muss neu starten',s:['Hallo! Wie kann ich helfen?','Wo waren wir stehen geblieben?']};IC.lock_claude=IC.lock_robo;IC.gegen_claude=IC.gegen_robo;
 const kartenBau=l=>{$('gad').innerHTML=l.map(g=>`<button data-g="${g.id}" aria-pressed="false" aria-label="${g.n}${g.c?`, kostet ${g.c} Kronkorken`:''}"><svg viewBox="0 0 32 32" aria-hidden="true">${g.i}</svg><span>${g.n}</span><small>${KKORK().repeat(g.c)}</small></button>`).join('')};
@@ -3509,7 +3510,7 @@ function exMalen(t){ // Wunschecke: Pfeil über der Torhälfte
   if(!EX||EX.k!='wunsch'||ph!='aim'||HANDTW)return;const q=still?.5:(t*1.1)%1,[x,y]=pro(EX.s*.5*M+SO*M,.02,1.1),r=Math.min(24,L.gw*.07);c.save();c.lineJoin=c.lineCap='round';for(let i=0;i<2;i++){const Y=y+r*.7+i*r*.85-q*r*.35;c.beginPath();c.moveTo(x-r,Y+r*.5);c.lineTo(x,Y-r*.4);c.lineTo(x+r,Y+r*.5);c.strokeStyle='#000b';c.lineWidth=r*.62;c.stroke();c.strokeStyle='#fff';c.lineWidth=r*.36;c.stroke()}c.restore()}
 /* ================= Version ================= */
 let TESTG=false;
-const VERSION='2.4',NETZV=5,PK=k=>istNeu(k)?6:NETZV,pOk=p=>p===5||p===6; // NETZV zählt nur hoch, wenn zwei Handys sonst nicht mehr zueinander passen
+const VERSION='2.5',NETZV=5,PK=k=>istNeu(k)?6:NETZV,pOk=p=>p===5||p===6; // NETZV zählt nur hoch, wenn zwei Handys sonst nicht mehr zueinander passen
 const vZahl=v=>String(v||'0').split('.').reduce((a,b)=>a*1000+(b|0),0);
 function verZeigen(){if(TESTG){$('ver').textContent='Vorschau: Alle Gäste sind da, gespeichert wird nichts. Zum Beenden neu laden.';return}const n=Object.values(DA).reduce((a,d)=>vZahl(d.vs)>vZahl(a)?d.vs:a,VERSION),e=$('ver');e.textContent=n==VERSION?'Version '+VERSION:`Version ${VERSION}. Neu ist ${n}: App schließen und neu öffnen`;e.classList.toggle('alt_',n!=VERSION)}
 const verPasst=o=>pOk(o.p),verText=(n,v)=>`Eure Versionen passen nicht zusammen: ${n} hat ${v?'Version '+v:'eine ältere Version'}, du hast ${VERSION}. Schließt beide die App und öffnet sie neu, bis bei beiden dieselbe Nummer steht.`;
@@ -3856,7 +3857,7 @@ if(NAN&&window.Peer){$('turnier').hidden=$('htu').hidden=$('dal').hidden=$('dak'
   const m=/[?&]turnier=(\d{4})\b/.exec(location.search);if(m){$('tui').value=m[1];duVor();setTimeout(()=>{if(ph=='menu'&&!DUO){if(TUR&&TUR.code==m[1])turSeite();else{turStart();$('tut').textContent='Du bist eingeladen. Der Code steht schon drin: Name eintragen, dann auf „Beitreten“.'}}},700);try{history.replaceState(null,'',location.pathname)}catch(e){}}}
 
 $('dgeg').innerHTML=GAD.filter(g=>['ziel','frei','fass','brezn'].includes(g.id)).map(()=>'').join('')+Object.keys(LOCK).map(k=>`<dt>${TW[k].n}</dt><dd><b>${LOCK[k].n}</b> lockt ihn zur Seite. <b>${GEGEN[k].n}</b> beendet seinen Trick.</dd>`).join('');
-gadKarten();$('dl').innerHTML=GAD.map(g=>`<dt>${g.id=='lock'?'Ablenkung':g.id=='gegen'?'Gegenmittel':g.n} (${g.c})</dt><dd>${g.id=='lock'?'Der Torwart springt zur Ablenkung, also schieß auf die andere Seite':g.id=='gegen'?'Der laufende Trick vom Torwart fällt aus':g.t}.</dd>`).join('');
+gadKarten();$('dl').innerHTML=GAD.map(g=>`<dt>${g.id=='lock'?'Ablenkung':g.id=='gegen'?'Gegenmittel':g.n} (${g.c})</dt><dd>${g.id=='lock'?'Der Torwart schielt zur Ablenkung und springt oft dorthin, also schieß lieber auf die andere Seite':g.id=='gegen'?'Der laufende Trick vom Torwart fällt aus':g.t}.</dd>`).join('');
 document.querySelectorAll('[name=q]').forEach(i=>{i.checked=i.value==QMOD;i.onchange=()=>grafik(i.value)});if(QMOD!='auto')QU=QMOD=='hoch'?1.2:.8,grob=true;
 
 /* ================= Gadgets als kleine Szenen =================
@@ -3893,7 +3894,7 @@ function gagLos(k,tu){GAG={k,t:now(),d:GAGD[k],s:{},tu};ph='gag';hold=null;pow=0
 let gagSah='';function gagGegen(){const g=GEGEN[G.k],k=()=>gegenTrick(1);SND.clink();gagLos('gegen',k);call(g.c,GOLD);speak(g.c)}
 function gagTun(){if(GAG&&GAG.tu){const f=GAG.tu;GAG.tu=null;f()}}
 function gagEnde(){if(!GAG)return;gagTun();$('call').classList.remove('on');GAG=null;ph='aim';uhrPh='aim';uhrT=now();uhr=Math.min(uhr,7);kT=now();hud();tip(gagTip())}
-const gagTip=()=>gad?gad=='lock'?DUO?'Klebt dem Torwart beim Anlauf vor den Augen':`Er springt ${LOCKS<0?'nach links':'nach rechts'}, also schieß ${LOCKS<0?'rechts':'links'}`:GAD.find(q=>q.id==gad).t:EX?exTip():ev?trH():MAU?'Seitlich loswischen gibt Drall':HINT;
+const gagTip=()=>gad?gad=='lock'?DUO?'Klebt dem Torwart beim Anlauf vor den Augen':`Er schielt ${LOCKS<0?'nach links':'nach rechts'}, also schieß lieber ${LOCKS<0?'rechts':'links'}`:GAD.find(q=>q.id==gad).t:EX?exTip():ev?trH():MAU?'Seitlich loswischen gibt Drall':HINT;
 const einmal=(n,u,T,f)=>{if(GAG&&u>=T&&!GAG.s[n]){GAG.s[n]=1;f()}};
 const gIch=k=>k=='ziel'||k=='brezn'||k=='fass';
 function gagKam(t,fl,mitte){const k=GAG.k,u=t-GAG.t,W=L.W;if(L.breit){fl=(L.H-54)*(k=='lock'||k=='gegen'?.98:.8);mitte=54+(L.H-54)*.53}
