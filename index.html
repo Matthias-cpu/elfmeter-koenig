@@ -207,6 +207,7 @@ ol .me{background:var(--rot);color:#fff;font:400 21px/1.15 var(--hand)}ol .me b{
 #disc{width:min(88vw,47vh,460px);aspect-ratio:1;position:relative;flex:none;border:0;padding:0;background:none;border-radius:50%;filter:drop-shadow(0 12px 18px #000a)}
 #disc svg{width:100%;height:100%;display:block}#disc .pin{position:absolute;top:-15px;left:50%;width:44px;height:54px;margin-left:-22px;transform-origin:50% 20%}
 #pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:460px}
+#kv{grid-column:1/-1;margin:0;text-align:center;font-weight:700;font-size:16px;color:#fff}
 #pick button{min-height:104px;border:0;border-radius:12px;color:#000;padding:11px 10px;font-weight:500;font-size:15px;line-height:1.22;background:var(--korn),#fbf8f0;box-shadow:inset 0 0 0 4px #fbf8f0,inset 0 0 0 6px var(--rot),0 3px 0 #cfc7b2,0 9px 16px #0008;rotate:-1.2deg}
 #pick button+button{rotate:1deg}#pick b{display:block;font:400 20px/1.05 var(--plakat);margin-bottom:5px}
 #spin{max-width:460px;background:#fff;color:#000}
@@ -252,6 +253,7 @@ body:has(.sheet:not([hidden])) #aufruf{top:max(10px,env(safe-area-inset-top))}
 @media(max-height:700px) and (min-height:481px){#halt{font-size:18px}}
 @media(max-height:480px){#losz{grid-area:s}#ichs{height:auto;max-height:none;top:0;left:47%;right:0;margin:0;max-width:none}}
 @media(min-width:600px) and (min-height:481px){#ichs{max-width:600px}}
+@media(max-height:640px) and (orientation:portrait){#disc{width:min(56vw,190px)}#pick b{font-size:17px}#pick button{min-height:0;padding:9px 8px;font-size:14px}#rad h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -272,7 +274,7 @@ body:has(.sheet:not([hidden])) #aufruf{top:max(10px,env(safe-area-inset-top))}
 <div id="bar" hidden><button id="bail" class="go" hidden>Kaution zahlen (1 Kronkorken)</button><p id="tip"></p>
   <div id="stat"><span id="kk"></span><span id="pr"><svg viewBox="0 0 22 24" aria-hidden="true"><path d="M3 3h13v18H3z" fill="#ffffff30" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/><path d="M16 7h4v9h-4" fill="none" stroke="#fff" stroke-width="2.200"/><path id="pf" d="M4.500 19.500h10" stroke="#ffb400" stroke-width="0"/></svg><span><b id="prom"></b> Promille</span></span></div>
   <div id="gad"></div></div>
-<section id="rad" hidden aria-label="Glücksrad"><h2 id="rt" aria-live="polite"></h2><button id="disc" aria-label="Glücksrad drehen"></button><button id="spin" class="go">Drehen</button><div id="pick" hidden><button id="ich"><b>Selber trinken</b><span></span></button><button id="er"><b></b><span></span></button></div></section>
+<section id="rad" hidden aria-label="Glücksrad"><h2 id="rt" aria-live="polite"></h2><button id="disc" aria-label="Glücksrad drehen"></button><button id="spin" class="go">Drehen</button><div id="pick" hidden><p id="kv"></p><button id="ich"><b>Selber trinken</b><span></span></button><button id="er"><b></b><span></span></button></div></section>
 <section id="menu" class="sheet">
   <div class="head"><span id="crest"></span><h1>Elfmeter-<br>König</h1></div>
   <p class="band">Heimspiel der AH Workerszell</p>
@@ -287,7 +289,7 @@ body:has(.sheet:not([hidden])) #aufruf{top:max(10px,env(safe-area-inset-top))}
     <p>Finger aufs Feld legen und ziehen: Das Fadenkreuz wandert mit, gleichzeitig füllt sich der Maßkrug. Am Eichstrich loslassen, dann sitzt der Schuss. Zu wenig wird ein Roller, zu viel fliegt drüber. Jedes Tor bringt einen Kronkorken, ein Schuss in den Winkel zwei. Damit zahlst du:</p>
     <dl id="dl"></dl>
     <p class="ab">Ablenkung und Gegenmittel passen immer zum Torwart:</p><dl id="dgeg"></dl><p class="ab"><b>Besondere Schüsse:</b> In jedem Spiel kommen vier davon. Beim Föhnsturm trägt es den Ball zur Seite, an der Zielscheibe gibt es 150 Punkte extra, der goldene Ball zählt doppelt, und manchmal will die Kurve eine bestimmte Seite sehen.</p><p class="ab" id="hzz" hidden><b>Zu zweit:</b> Einer eröffnet und schickt dem anderen den Code. Der Torwart sucht sich vor jedem Schuss einen Trick aus und zieht beim Schuss mit dem Daumen die Handschuhe zum roten Ring, dort schlägt der Ball ein. Mit der Hand oben winkst du deinem Gegner zu. Nach fünf Schüssen wird getauscht. Unter „Zu zweit“ siehst du, wer gerade da ist, und kannst ihn direkt fordern.</p><p class="ab" id="htu" hidden><b>Turnier:</b> Einer eröffnet, bis zu 16 machen am eigenen Handy mit. Ausgelost wird automatisch. Jede Partie geht über drei Schüsse je Spieler, bei Gleichstand gibt es ein Stechen. Wer verliert, ist draußen und kann live zuschauen.</p>
-    <p class="ab"><b>Freistoß:</b> Schuss 3, 5, 7 und 9 sind Freistöße, jeder von weiter weg. Vor dem Tor steht eine Mauer, und manchmal springt sie hoch. Wisch beim Loslassen schnell zur Seite, dann dreht sich der Ball um die Mauer herum. Am Computer geht das mit den Tasten Q und E. Weniger Kraft heißt mehr Bogen.</p><p class="ab"><b>Glücksrad</b> vor jedem Schuss. Du entscheidest, wer trinkt. Je mehr Bier der Torwart hat, desto besser hält er. Je mehr du trinkst, desto schwerer wird dein Schuss. <b>Ab 0,75 Promille</b> fängt das Tor an zu schlingern, mit jedem weiteren Schluck stärker. Es zählt, wo das Tor beim Einschlag steht. Mit jedem Schuss an der frischen Luft wirst du wieder ein bisschen nüchterner.</p><dl id="dr"></dl>
+    <p class="ab"><b>Freistoß:</b> Schuss 3, 5, 7 und 9 sind Freistöße, jeder von weiter weg. Vor dem Tor steht eine Mauer, und manchmal springt sie hoch. Wisch beim Loslassen schnell zur Seite, dann dreht sich der Ball um die Mauer herum. Am Computer geht das mit den Tasten Q und E. Weniger Kraft heißt mehr Bogen.</p><p class="ab"><b>Glücksrad</b> vor jedem Schuss. Du entscheidest, wer trinkt. Bier macht beide stark: Der Torwart liest deinen Schuss besser und springt genauer. Du schießt härter und bist schwerer zu durchschauen, dafür wackelt dein Fadenkreuz mehr. Trinkt ihr gleich viel, ist es ausgeglichen. Eine Stufe Bierkraft sind beim Schützen 0,5 Promille. Wirst du nüchtern, ist sie wieder weg. <b>Ab 0,75 Promille</b> fängt das Tor an zu schlingern, mit jedem weiteren Schluck stärker. Es zählt, wo das Tor beim Einschlag steht. Mit jedem Schuss an der frischen Luft wirst du wieder ein bisschen nüchterner.</p><dl id="dr"></dl>
     <p class="ab"><b>Tricks vom Maurer</b></p><dl id="d_maurer"></dl>
     <p class="ab"><b>Tricks vom Gefängniswärter</b></p><dl id="d_waerter"></dl>
     <p class="ab"><b>Tricks vom Landwirt</b></p><dl id="d_landwirt"></dl>
@@ -315,7 +317,7 @@ body:has(.sheet:not([hidden])) #aufruf{top:max(10px,env(safe-area-inset-top))}
     <p class="ab"><b>Krankenwagen:</b> Meistens rappelt sich der Torwart nach einem Feuerschuss oder Fassl-Treffer selber wieder auf. Nur selten wird er abgeholt. Zum nächsten Schuss ist er dann mit Verband zurück.</p>
     <p class="ab"><b>Robbi</b> ist der Rasenmäher-Roboter vom Platzwart. Manchmal läuft er mitten im Schuss durchs Bild, samt Spieler an der Leine. Flache Bälle schnappt er sich, also drüberschießen.</p>
     <p class="ab"><b>Punkte</b> gibt es für jedes Tor:</p><dl><dt>100</dt><dd>für das Tor selbst</dd><dt>+50</dt><dd>für einen Schuss in den Winkel</dd><dt>+75</dt><dd>für ein Freistoßtor</dd><dt>+50</dt><dd>für ein Tor bei Föhnsturm</dd><dt>+50</dt><dd>wenn der Torwart gerade einen Trick macht</dd><dt>+25</dt><dd>mehr für jedes weitere Tor in Folge, höchstens 100</dd><dt>+20</dt><dd>für jedes Bier, das der Torwart intus hat</dd><dt>+4</dt><dd>für jedes Zehntel Promille, mit dem du triffst</dd><dt>×2</dt><dd>zählt der letzte Schuss, also doppelt</dd></dl>
-    <p class="ab"><b id="vnr">Version 2.6</b> vom 31. Dezember 2026. Neu: Zwei neue Torhüter zum Freispielen, gewünscht von Gustav: der Müllmann und der Lehrer. Beide haben acht eigene Tricks, eine Ablenkung, ein Gegenmittel und eine goldene Trophäe. Damit stehen jetzt zehn Berufe im Tor.</p><p class="ab">Du hast zehn Schüsse, sechs Elfmeter und vier Freistöße. Der Torwart merkt sich, wohin du schießt, und wird mit jedem Schuss wacher.</p>
+    <p class="ab"><b id="vnr">Version 2.7</b> vom 31. Dezember 2026. Neu: Bier macht jetzt auch den Schützen stark: härterer Schuss, und der Torwart durchschaut dich schlechter. Dafür wackelt es ein bisschen. Auch beim Torwart wirkt jedes Bier jetzt richtig. Wer gleich viel trinkt, ist gleich stark. Am Glücksrad siehst du die Bierkraft von euch beiden.</p><p class="ab">Du hast zehn Schüsse, sechs Elfmeter und vier Freistöße. Der Torwart merkt sich, wohin du schießt, und wird mit jedem Schuss wacher.</p>
   </details></div>
   <div class="zeile" style="align-items:center"><span>Anstoß</span><span class="hand" id="zeit"></span><label id="fl"><input type="checkbox" id="flut" role="switch">Flutlicht</label></div>
   <fieldset id="qw"><legend>Grafik</legend><label><input type="radio" name="q" value="auto"><span>Automatisch</span></label><label><input type="radio" name="q" value="hoch"><span>Hoch</span></label><label><input type="radio" name="q" value="flott"><span>Flüssig</span></label></fieldset>
@@ -380,7 +382,7 @@ const GAD=[
  {id:'schaum',n:'Schaum',c:2,p:.3,t:'Der Torwart sieht nichts und muss raten.'},
  {id:'frei',n:'Freibier',c:2,p:0,t:'Er reagiert diesmal später, danach macht ihn das Bier stärker.'},
  {id:'fass',n:'Fassl',c:3,p:.5,t:'Fliegt flach und bricht meistens durch. Steht der Torwart richtig, hält er es trotzdem.'},
- {id:'brezn',n:'Brezn',c:1,p:0,t:'Sofort wieder nüchtern: Promille auf null.'}];
+ {id:'brezn',n:'Brezn',c:1,p:0,t:'Sofort wieder nüchtern: Promille auf null, Bierkraft auch.'}];
 const IC={
  ziel:'<path d="M9 4h14l-2 24H11z" fill="#bfe3ee" stroke="#1b2a2f" stroke-width="2"/><path d="M10 13h12l-1.300 13h-9.400z" fill="#f4b223"/><circle cx="16" cy="19" r="4.500" fill="none" stroke="#d6402b" stroke-width="2"/><path d="M16 12v14M9 19h14" stroke="#d6402b" stroke-width="1.500"/>',
  schaum:'<g fill="#f7f3e8" stroke="#1b2a2f" stroke-width="2"><circle cx="10" cy="19" r="7"/><circle cx="22" cy="20" r="6"/><circle cx="17" cy="12" r="7"/></g><path d="M9 20h14v4H10z" fill="#f7f3e8"/>',
@@ -955,9 +957,10 @@ const bricked=(x,y,e)=>!!e&&(e.k=='seite'||e.k=='heu'?x*e.s>EDGE-.04:e.k=='zu'?M
 const ZONE=[[-.7,.25],[0,.25],[.7,.25],[-.7,.75],[0,.75],[.7,.75]];
 const zoneOf=(x,y)=>(x<-.33?0:x>.33?2:1)+(y>.5?3:0);
 const kraft=p=>Math.min(5,p&&p.tb||0);
+const sKraft=p=>Math.min(5,(p&&p.prom||0)/.5),KV={v:.04,les:.07,wk:.070,w:.1,z:0},warten=(d,f,b,read)=>{b-=sKraft(P());if(read&&b>0){const z=f.T-d.D-KV.z;if(d.s<z)d.s=lerp(d.s,z,Math.min(1,b*KV.w))}};
 function think(p,i){
   // Wahrscheinlichkeit, den Schuss zu lesen, steigt je Schuss; sonst spekuliert er auf die Lieblingsecke
-  const read=Math.random()<(kind()?.55:1)*(.2+.3*i/Math.max(1,G.n-1))+.08*kraft(p)+(istGast(G.k)&&!DUO?.06+.07*wut():0);
+  const read=Math.random()<(kind()?.55:1)*(.2+.3*i/Math.max(1,G.n-1))+KV.les*(kraft(p)-sKraft(p))+(istGast(G.k)&&!DUO?.06+.07*wut():0);
   const w=p.mem.map((m,k)=>(k%3==1?.6:1)+m), s=w.reduce((a,b)=>a+b);let r=Math.random()*s,z=0;while((r-=w[z])>0&&z<5)z++;
   return {read,z};
 }
@@ -967,7 +970,7 @@ function flight(x,y,p,g){
   if(p>HI()){y+=(p-HI())*4;x+=(Math.random()-.5)*.25}
   if(p<LO())y-=(LO()-p)*.5;
   if(g=='fass')y=Math.min(y,.4);
-  return {x,y:Math.max(.07,y),T:(.98-.5*Math.min(p,.88))*(g=='fass'?1.15:1),p};
+  const sk=1+KV.v*sKraft(P());return {x,y:Math.max(.07,y),T:(.98-.5*Math.min(p,.88))*(g=='fass'?1.15:1)/sk,p,sk};
 }
 function dive(pl,f,g,e,late=0,b=0){
   let x,y,s;
@@ -1062,9 +1065,9 @@ let fallT=-9;
 function shake(){if(!jail)return;jail.n++;jail.x=now();SND.rattle();buzz(25);if(jail.n>=10)free(true)}
 const SIDE=['nach links','in die Mitte','nach rechts'];
 /* Glücksrad */
-const DR={bier:{n:'Bier',c:GOLD,i:'Fadenkreuz wackelt viel mehr, Eichstrich wird schmaler',e:'Er wird deutlich stärker und ratscht dir dazwischen'},
- radler:{n:'Radler',c:'#cfdc5a',i:'Wackelt ein bisserl mehr',e:'Er wird ein bisserl stärker'},
- frei:{n:'Alkoholfrei',c:'#8ec5e8',i:'Du übergibst dich, bist aber wieder nüchtern',e:'Er übergibt sich, springt zu spät und verliert seine Bierkraft'}};
+const DR={bier:{n:'Bier',c:GOLD,i:'Viel härterer Schuss, aber es wackelt mehr',e:'Er wird deutlich stärker, das gibt Extrapunkte'},
+ radler:{n:'Radler',c:'#cfdc5a',i:'Etwas härterer Schuss, wackelt ein bisserl',e:'Er wird ein bisserl stärker, das gibt Extrapunkte'},
+ frei:{n:'Alkoholfrei',c:'#8ec5e8',i:'Du übergibst dich und bist wieder nüchtern, aber deine Bierkraft ist weg',e:'Er übergibt sich, springt zu spät und verliert seine Bierkraft'}};
 const SL=['bier','radler','frei','bier','radler','bier','frei','radler'];
 /* Feuerschuss: echter Zufall, bei jedem Schuss neu, im Schnitt einmal in 25 Schüssen */
 const SELTEN=25;let feuer=false,forceFeuer=null;
@@ -1108,7 +1111,7 @@ function wheel(){
   hud();
 }
 function spin(){if(ph!='rad'||rad.st)return;au();const i=Math.random()*8|0,tgt=-i*45+(Math.random()-.5)*34;let d=((tgt-wa)%360+360)%360;rad={st:1,k:SL[i],a:wa,d:d+360*4,t:now(),l:0};$('rad').classList.add('dreht')}
-function spun(){const d=DR[rad.k];rad.st=2;$('rad').classList.remove('dreht');$('spin').hidden=true;$('rt').textContent=d.n+'! Wer trinkt?';speak(d.n+'!');SND.clink();$('ich').lastChild.textContent=d.i;$('er').firstChild.textContent=TW[G.k].dem+' ausgeben';$('er').lastChild.textContent=erSie(d.e);$('pick').hidden=false}
+function spun(){const d=DR[rad.k];rad.st=2;$('rad').classList.remove('dreht');$('spin').hidden=true;$('rt').textContent=d.n+'! Wer trinkt?';speak(d.n+'!');SND.clink();$('ich').lastChild.textContent=d.i;$('er').firstChild.textContent=TW[G.k].dem+' ausgeben';$('er').lastChild.textContent=erSie(d.e);{const z=x=>String(Math.round(x*2)/2).replace('.',',');$('kv').textContent=`Bierkraft: Du ${z(sKraft(P()))}, ${TW[G.k].n} ${z(kraft(P()))}`}$('pick').hidden=false}
 function pour(w){if(ph!='rad'||rad.st!=2)return;const k=rad.k,p=P();trunk={w,k,b:0,vor:p.prom};p[w][k]=(p[w][k]||0)+1;ph='trunk';t0=now();$('rad').hidden=true;$('bar').hidden=false;trunk.s=trunk.w_=0;
   if(w=='ich'){trunk.ziel=k=='frei'?0:Math.min(2.5,p.prom+(k=='bier'?.5:.2))}
   else p.tb=k=='frei'?0:Math.min(5,p.tb+(k=='bier'?1:.5));
@@ -1118,7 +1121,7 @@ function gulped(t){ // Ablauf beim Trinken
   if(b.s<3&&u>[.42,.9,1.38][b.s]){b.s++;SND.schluck()}
   if(b.w=='ich'){const q=b.k=='frei'?weich((u-SCHL-.8)/1.8):weich((u-.6)/1.6);p.prom=lerp(b.vor,b.ziel,q);const z=p.prom.toFixed(2).replace('.',',');if($('prom').textContent!=z)$('prom').textContent=z}
   if(sick&&b.w_<3&&u-SCHL>WUERG[b.w_][0]-.05){wuergTon(b.w_);buzz([90,50,60]);if(!b.w_)call("Bäääh!","#c9d58a");b.w_++}
-  if(b.b==0&&u>SCHL){b.b=1;if(b.k=='frei'){if(!kind()){sick=b.w;sickT=now()}if(b.w=='er')say('Alkoholfrei?! Des is Körperverletzung!',1);else{SND.stoehn();tip('Alkoholfrei? Das bleibt nicht drin …')}}else{b.w=='ich'?SND.aah():SND.burp();buzz(50);b.w=='er'?call(erSie('Er wird stärker!'),'#ff8a73'):b.ziel>=GRENZE&&b.vor<GRENZE?(call('Promillegrenze!','#ff8a73'),tip('Ab 0,75 Promille schlingert das Tor')):call('Hicks!',GOLD)}}
+  if(b.b==0&&u>SCHL){b.b=1;if(b.k=='frei'){if(!kind()){sick=b.w;sickT=now()}if(b.w=='er')say('Alkoholfrei?! Des is Körperverletzung!',1);else{SND.stoehn();tip('Alkoholfrei? Das bleibt nicht drin …')}}else{b.w=='ich'?SND.aah():SND.burp();buzz(50);b.w=='er'?call(erSie('Er wird stärker!'),'#ff8a73'):b.ziel>=GRENZE&&b.vor<GRENZE?(call('Promillegrenze!','#ff8a73'),tip('Dein Schuss wird härter, aber ab 0,75 Promille schlingert das Tor')):call('Du wirst stärker!',GOLD)}}
   if(u>(b.k=='frei'&&!kind()?SCHL+SPEI:SCHL+AH)||b.weg){if(b.w=='ich')p.prom=b.ziel;if(b.k=='frei'&&!kind())sick=b.w;trunk=null;hud();go()}
 }
 $('spin').onclick=$('disc').onclick=spin;$('ich').onclick=()=>pour('ich');$('er').onclick=()=>pour('er');
@@ -1187,14 +1190,14 @@ $('gad').onclick=e=>{if(HANDTW)return gWahl(e);const b=e.target.closest('button'
   SND.clink();hud()};
 let zP=performance.now()/1000,zS=zP,zV=1;const now=()=>{const p=performance.now()/1000;zS+=(p-zP)*zV;zP=p;return zS},tempoSet=v=>{now();zV=v};
 function sway(){
-  const a=gad=='ziel'?0:.035+P().prom*.145+(chain?.04:0)+(sick=='ich'?.07:0),t=now(),jj=.1*Math.exp(-(t-jolt)*3.2)*Math.sin((t-jolt)*16),dr=ev&&ev.k=='hammer'?.045:0,z=chain&&hold?Math.min(.4,(t-hold.t)*.2):0;
+  const a=gad=='ziel'?0:.035+P().prom*KV.wk+(chain?.04:0)+(sick=='ich'?.07:0),t=now(),jj=.1*Math.exp(-(t-jolt)*3.2)*Math.sin((t-jolt)*16),dr=ev&&ev.k=='hammer'?.045:0,z=chain&&hold?Math.min(.4,(t-hold.t)*.2):0;
   let ax=aim.x,ay=aim.y,kx=0,ky=0;if(ev&&!shot){if(ev.k=='guelle'){const q=rutsch();ax=q.x;ay=q.y}else if(ev.k=='hahn'){const q=hahnQ(),h=hahnRuf(q);kx=h*(.3*Math.sin(q*19+ev.f)+.12*Math.sin(q*43));ky=h*(.2*Math.cos(q*23+ev.f)+.1*Math.sin(q*51))}else if(ev.k=='sirene')kx=.23*sirQ(t);else if(ev.k=='satt'||ev.k=='treiben'){const q=gastZiel(ev,t);kx=q[0];ky=q[1]}else if(ev.k=='stopp'){const q=gastZiel2(ev,t);kx=q[0];ky=q[1]}else if(ev.k=='ruehr'){const q=baeckZiel(ev,t-te);kx=q[0];ky=q[1]}else if(ev.k=='laub'){const q=laubZiel(ev,t-te);kx=q[0];ky=q[1]}else if(ev.k=='schoen'){const q=schZiel(ev,t-te);kx=q[0];ky=q[1]}else if(ev.k=='lenk')ax=2*SO-ax;else if(ev.k=='magnet'){const q=.68*magQ(ev,t-te);ax=lerp(ax,KJ?KJ.h.x/M+SO:SO,q);ay=lerp(ay,.50,q)}else if(ev.k=='leberkas'&&KJ){const q=.4*(.62+.38*Math.sin(t*1.7+ev.f));ax=lerp(ax,(KJ.a2.x+SO*M)/M,q);ay=lerp(ay,(KJ.a2.y+.2)/M,q)}}
   const hq=hickQ(t);{const s=stoerWackel(t);kx+=s[0];ky+=s[1]}return{x:kx+hq*.05+clamp(ax,-1.2,1.2)+a*(Math.sin(t*2.3)+.5*Math.sin(t*3.9+1))+jj+dr*Math.sin(t*57),y:ky+hq*.17+clamp(ay,.07,1.2)-z+a*.8*(Math.cos(t*1.9)+.5*Math.sin(t*4.3))+dr*Math.cos(t*49)};
 }
 function fire(){
   const p=P(),a=sway(),g=gad,G1=GAD.find(x=>x.id==g);
   const f=flight(a.x,a.y,pow,g);if(feuer){f.hot=1;f.T*=.55}if(ev&&ev.k=='knoedel')f.y=Math.max(.07,f.y-.22);if(MAU)f.dr=drall;ballistik(f,g);const nu=now(),ta=nu+ANL+f.T,fa=PHI+tempo()*(ta-nu),bi=biegen(f.x,f.y,fa),dd=[taumel(fa)+bi[0],f.y>.08?bi[1]:0];f.x-=dd[0];f.y=Math.max(.05,f.y-dd[1]);
-  const d=dive(plan,f,g,ev,sick=='er'?.24:0,kraft(p));if(MAU){const rp=.7,spaet=(d.s+d.D*DK)*rp-f.T/f.r*rp;d.D*=DK*.72;d.s=Math.max(.05,f.T+spaet+FKS+FKT[MAU.i]-d.D)}else{d.s*=f.r;d.D*=f.r*DK}
+  const d=dive(plan,f,g,ev,sick=='er'?.24:0,kraft(p));if(MAU){const rp=.7,spaet=(d.s+d.D*DK)*rp-f.T/f.r*rp;d.D*=DK*.72;d.s=Math.max(.05,f.T+spaet+FKS+FKT[MAU.i]-d.D)}else{d.s*=f.r;d.D*=f.r*DK;warten(d,f,kraft(p),plan.read)}
   shot={mh:[],f,d,g,res:judge(f,d,g,ev,now()+ANL+f.T-te),rot:Math.random()*6,jb:p.jb=((p.jb??(Math.random()*4|0))+1)%4,kmh:Math.round(f.v0*3.6),z:ZS,phi:PHI,ab:nu,ta,dd};
   if(G1){p.caps-=G1.c;p.promNext=G1.p;if(g=='ziel')p.ich.ziel=(p.ich.ziel||0)+1;if(g=='frei')p.er.bier=(p.er.bier||0)+1}
   if(Math.abs(f.x)<1.1&&f.y<1.1)p.mem[zoneOf(f.x,f.y)]++;
@@ -1951,7 +1954,7 @@ function drallAus(t,v){ // Tritt neben die Mitte: ω = (Hebelarm × Impuls) / Tr
   return n>PHYS.drallMax?w.map(a=>a*PHYS.drallMax/n):w}
 function ballistik(f,g){
   const alt=f.T,X=f.x*M,Y=f.y*M,kn=ev&&ev.k=='knoedel',k=clamp(f.p,0,1);
-  f.v0=(f.hot?PHYS.vFeuer:PHYS.vMin+(PHYS.vMax-PHYS.vMin)*k*k)*(g=='fass'?.84:1)*(kn?.74:1);
+  f.v0=(f.hot?PHYS.vFeuer:PHYS.vMin+(PHYS.vMax-PHYS.vMin)*k*k)*(g=='fass'?.84:1)*(kn?.74:1)*(f.sk||1);
   f.schwer=g=='fass'||kn;f.m=f.schwer?6:PHYS.masse;f.tp=treffpunkt(f.x,f.y,k);
   // Der Schütze zielt mit Gefühl: Seiten- und Höhenwinkel so, dass die echte Flugbahn durchs Fadenkreuz geht.
   // Reicht die Kraft nicht, kommt der Ball zu tief oder setzt vorher auf. Unterwegs wird nichts mehr nachgeholfen.
@@ -3604,7 +3607,7 @@ Object.assign(SND,{hick(){SND.stimme([[0,310],[.05,520],[.1,330]],.34,[620,1300]
   sirene(){for(let i=0;i<2;i++)tone(420,.8,'sawtooth',.13,i*.85,840)},donner(){rausch(1.9,120,1.2,.1,.02,.6);rausch(.12,2600,.7,0,.002,.6);rausch(1.6,3800,.2,.3,.3,.5)}});
 
 /* ================= Gadgets, die zum Torwart passen ================= */
-const LOCK={muell:{n:'Nachbarin',t:'Die Nachbarin wirft Glasflaschen in die Biotonne, da kann er nicht wegschauen',s:['Halt! Des is Glas!','Des derf doch ned wahr sei!']},lehrer:{n:'Elternabend',t:'Die Mutter vom Kevin will über die Vier minus reden',s:['Frau Meier, bitte, jetzt nicht!','Der Kevin? Der Kevin …']},baecker:{n:'Kundin',t:'Die Frau Huber braucht eine Semmel und kann sich nicht entscheiden',s:['De? Oda de do hint?','Kimm glei, Frau Huber!']},ingenieur:{n:'Meeting',t:'Der Kollege zeigt Folien, da schläft der Ingenieur im Stehen ein',s:['Folie eins von vierundachtzig …','Ich habe gleich einen Anschlusstermin.']},schiri:{n:'Trainer',t:'Der Trainer reklamiert, da muss der Schiedsrichter diskutieren',s:['Zurück auf die Bank!','Noch ein Wort, und Sie sehen Rot!']},robo:{n:'Robine',t:'Robine ist die Schwester vom Robbi, da überhitzt der Roboter',s:['PIEP. Herzrhythmus gefunden.','Verbindung wird hergestellt.']},claude:{n:'Robine',t:'Robine ist die Schwester vom Robbi, da überhitzt der Roboter',s:['PIEP. Herzrhythmus gefunden.','Verbindung wird hergestellt.']},weihnacht:{n:'Christkind',t:'Das Christkind war schneller, da wird der Weihnachtsmann eifersüchtig',s:['Das ist MEIN Job!','Schon wieder das Christkind!']},oma:{n:'Enkel',t:'Der Enkel hat Hunger, da vergisst die Oma das Tor',s:['Mei, da Bua is so dünn!','Kimm her, i hob an Kuchn!']},maurer:{n:'Leberkäs',t:'Der Maurer schielt nach der Semmel und springt dorthin',s:['Is de no warm?','Mei Brotzeit!']},waerter:{n:'Häftling',t:'Der Wärter rennt dem Ausbrecher nach',s:['Halt! Stehn bleim!','Ausbruch! Ausbruch!']},
+const LOCK={muell:{n:'Nachbarin',t:'Die Nachbarin wirft Glasflaschen in die Biotonne, da kann er nicht wegschauen',s:['Halt! Des is Glas!','Des derf doch ned wahr sei!']},lehrer:{n:'Kevins Mama',t:'Die Mutter vom Kevin will über die Vier minus reden',s:['Frau Meier, bitte, jetzt nicht!','Der Kevin? Der Kevin …']},baecker:{n:'Kundin',t:'Die Frau Huber braucht eine Semmel und kann sich nicht entscheiden',s:['De? Oda de do hint?','Kimm glei, Frau Huber!']},ingenieur:{n:'Meeting',t:'Der Kollege zeigt Folien, da schläft der Ingenieur im Stehen ein',s:['Folie eins von vierundachtzig …','Ich habe gleich einen Anschlusstermin.']},schiri:{n:'Trainer',t:'Der Trainer reklamiert, da muss der Schiedsrichter diskutieren',s:['Zurück auf die Bank!','Noch ein Wort, und Sie sehen Rot!']},robo:{n:'Robine',t:'Robine ist die Schwester vom Robbi, da überhitzt der Roboter',s:['PIEP. Herzrhythmus gefunden.','Verbindung wird hergestellt.']},claude:{n:'Robine',t:'Robine ist die Schwester vom Robbi, da überhitzt der Roboter',s:['PIEP. Herzrhythmus gefunden.','Verbindung wird hergestellt.']},weihnacht:{n:'Christkind',t:'Das Christkind war schneller, da wird der Weihnachtsmann eifersüchtig',s:['Das ist MEIN Job!','Schon wieder das Christkind!']},oma:{n:'Enkel',t:'Der Enkel hat Hunger, da vergisst die Oma das Tor',s:['Mei, da Bua is so dünn!','Kimm her, i hob an Kuchn!']},maurer:{n:'Leberkäs',t:'Der Maurer schielt nach der Semmel und springt dorthin',s:['Is de no warm?','Mei Brotzeit!']},waerter:{n:'Häftling',t:'Der Wärter rennt dem Ausbrecher nach',s:['Halt! Stehn bleim!','Ausbruch! Ausbruch!']},
   landwirt:{n:'Schwein',t:'Dem Landwirt büxt sein Schweinderl aus',s:['Rosi! Geh her da!','Mei Sau!']},metzger:{n:'Wurstdieb',t:'Ein Hund klaut dem Metzger die Würste',s:['He! Meine Weißwürscht!','Du Hundsviech!']},
   feuerwehr:{n:'Katze',t:'Eine Katze sitzt im Baum, da muss der Feuerwehrmann sofort hin',s:['Miezi! Ned bewegn!','I kimm scho, Miezi!']},jaeger:{n:'Hase',t:'Ein Hase hoppelt vorbei, und der Jäger vergisst das Tor',s:['Ja do schau her, a Has!','Bleib steh, Löffe!']}},
  GEGEN={muell:{n:'Eintonnen',c:'Ab in d’ Tonn!',t:'Eine Mülltonne stülpt sich über den Müllmann',ton:'deckel',s:['Wer hod’s Liacht ausgmacht?','De is fei Bio!']},lehrer:{n:'Hitzefrei',c:'Hitzefrei!',t:'Da vergisst jeder Lehrer seinen Unterricht und holt den Schwimmreifen',ton:'schulgong',s:['Endlich! Äh, wie schade.','Hefte raus? Badehose raus!']},baecker:{n:'Sahnetorte',c:'Torte!',t:'Mitten ins Gesicht, da vergisst der Bäcker seinen Trick',ton:'platsch',s:['Mmmh! Erdbeer!','De war fürs Pfarrfest!']},ingenieur:{n:'Kranhaken',c:'Abgeschleppt!',t:'Falschparker: Der Kran nimmt den Ingenieur an den Haken',ton:'kette',s:['Ich stand doch nur kurz da!','Das zahlt die Firma. Hoffentlich.']},schiri:{n:'Brille',c:'Brille auf!',t:'Endlich eine Brille! Damit sieht der Schiedsrichter noch weniger',ton:'plopp',s:['Sind das jetzt elf oder zweiundzwanzig?','Warum ist hier alles so groß?']},robo:{n:'Stecker',c:'Stecker raus!',t:'Waldi zieht den Stecker, und der Roboter muss neu starten',ton:'zapp',s:['Neustart abgeschlossen. Was ist ein Ball?','Alle Tricks gelöscht. PIEP.']},claude:{n:'Stecker',c:'Stecker raus!',t:'Waldi zieht den Stecker, und der Roboter muss neu starten',ton:'zapp',s:['Neustart abgeschlossen. Was ist ein Ball?','Alle Tricks gelöscht. PIEP.']},weihnacht:{n:'Umtausch',c:'Umtausch!',t:'Retoure! Der Weihnachtsmann muss alles wieder mitnehmen',ton:'kasse',s:['Umtausch? Ohne Kassenbon?','Und wer zahlt das Porto?']},oma:{n:'Volksmusik',c:'Volksmusik!',t:'Im Fernsehen läuft Volksmusik, da hört die Oma sofort auf',ton:'musi',s:['Psst! Mei Sendung kimmt!','Mei, da Hansi is so fesch!']},maurer:{n:'Feierabend',c:'Feierabend!',t:'Die Sirene geht, der Maurer räumt seine Baustelle ab',ton:'sirene',s:['Endlich! Kella wegg’schmissn!','Was, scho viere?']},waerter:{n:'Kaution',c:'Freigekauft!',t:'Ein Umschlag für den Wärter, und der Spuk ist vorbei',ton:'keys',s:['I hob nix g’sehng.','Beehren S’ uns bald wieder!']},
@@ -3641,7 +3644,7 @@ Object.assign(IC,{lock_muell:'<path d="M12 2h5v6l3 4v17a2 2 0 0 1-2 2h-7a2 2 0 0
  lock_jaeger:'<path d="M11 14C7 8 7 2 9.500 2S14 8 14 13M21 14c4-6 4-12 1.500-12S18 8 18 13" fill="#a07a52" stroke="#1b2a2f" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="20" rx="9" ry="8.500" fill="#a07a52" stroke="#1b2a2f" stroke-width="2"/><circle cx="12.500" cy="18.500" r="1.700" fill="#1b2a2f"/><circle cx="19.500" cy="18.500" r="1.700" fill="#1b2a2f"/><path d="M14.500 22h3L16 23.500z" fill="#c9746a"/><path d="M14.500 25h3v2.500h-3z" fill="#fff" stroke="#1b2a2f" stroke-width="1"/>',
  lock_metzger:'<path d="M5 14c0-6 5-9 11-9s11 3 11 9-4 11-11 11S5 20 5 14z" fill="#8a5a33" stroke="#1b2a2f" stroke-width="2"/><path d="M6 8L3 18l5 1zM26 8l3 10-5 1z" fill="#5f3c20" stroke="#1b2a2f" stroke-width="1.800" stroke-linejoin="round"/><circle cx="12" cy="13" r="1.600" fill="#1b2a2f"/><circle cx="20" cy="13" r="1.600" fill="#1b2a2f"/><ellipse cx="16" cy="17" rx="2.600" ry="1.800" fill="#1b2a2f"/><path d="M4 24q6-5 12 0t12 0" fill="none" stroke="#1b2a2f" stroke-width="6.500" stroke-linecap="round"/><path d="M4 24q6-5 12 0t12 0" fill="none" stroke="#f3ddd0" stroke-width="3.800" stroke-linecap="round"/>'});
 function gadKarten(k=G.k){
-  const l=LOCK[k],g=GEGEN[k];GAD.splice(0,GAD.length,{id:'ziel',n:'Zielwasser',c:1,p:.4,t:'Das Fadenkreuz steht bombenfest'},{id:'lock',n:l.n,c:2,p:0,t:l.t},{id:'gegen',n:g.n,c:2,p:0,t:g.t},{id:'frei',n:'Freibier',c:2,p:0,t:'Er reagiert diesmal später, danach macht ihn das Bier stärker'},{id:'fass',n:'Fassl',c:3,p:.5,t:'Fliegt flach und bricht meistens durch. Steht der Torwart richtig, hält er es trotzdem'},{id:'brezn',n:'Brezn',c:1,p:0,t:'Sofort wieder nüchtern: Promille auf null'});
+  const l=LOCK[k],g=GEGEN[k];GAD.splice(0,GAD.length,{id:'ziel',n:'Zielwasser',c:1,p:.4,t:'Das Fadenkreuz steht bombenfest'},{id:'lock',n:l.n,c:2,p:0,t:l.t},{id:'gegen',n:g.n,c:2,p:0,t:g.t},{id:'frei',n:'Freibier',c:2,p:0,t:'Er reagiert diesmal später, danach macht ihn das Bier stärker'},{id:'fass',n:'Fassl',c:3,p:.5,t:'Fliegt flach und bricht meistens durch. Steht der Torwart richtig, hält er es trotzdem'},{id:'brezn',n:'Brezn',c:1,p:0,t:'Sofort wieder nüchtern: Promille auf null, Bierkraft auch'});
   IC.lock=IC['lock_'+k];IC.gegen=IC['gegen_'+k];kartenBau(GAD.map(g=>({id:g.id,n:g.n,c:g.c,i:IC[g.id]})));for(const n of{maurer:['semmel'],waerter:[],landwirt:['schwein','schweinbein'],metzger:['hund','hundkopf','hundvorn','hundhint','hundrute','wurst'],feuerwehr:['katze','busch'],jaeger:['hase'],weihnacht:[],oma:[],schiri:[],robo:[],claude:[],baecker:[],ingenieur:[],muell:[],lehrer:[]}[k])setTimeout(()=>modell(n),2600+Math.random()*900)}
 LOCK.claude={...LOCK.robo,t:'Robine ist die Schwester vom Robbi, da kommt Claude ins Schwärmen',s:['Eine Kollegin!','Moment, ich schreib ihr kurz.']};GEGEN.claude={...GEGEN.robo,t:'Waldi zieht den Stecker, und Claude muss neu starten',s:['Hallo! Wie kann ich helfen?','Wo waren wir stehen geblieben?']};IC.lock_claude=IC.lock_robo;IC.gegen_claude=IC.gegen_robo;
 const kartenBau=l=>{$('gad').innerHTML=l.map(g=>`<button data-g="${g.id}" aria-pressed="false" aria-label="${g.n}${g.c?`, kostet ${g.c} Kronkorken`:''}"><svg viewBox="0 0 32 32" aria-hidden="true">${g.i}</svg><span>${g.n}</span><small>${KKORK().repeat(g.c)}</small></button>`).join('')};
@@ -3705,7 +3708,7 @@ function exMalen(t){ // Wunschecke: Pfeil über der Torhälfte
   if(!EX||EX.k!='wunsch'||ph!='aim'||HANDTW)return;const q=still?.5:(t*1.1)%1,[x,y]=pro(EX.s*.5*M+SO*M,.02,1.1),r=Math.min(24,L.gw*.07);c.save();c.lineJoin=c.lineCap='round';for(let i=0;i<2;i++){const Y=y+r*.7+i*r*.85-q*r*.35;c.beginPath();c.moveTo(x-r,Y+r*.5);c.lineTo(x,Y-r*.4);c.lineTo(x+r,Y+r*.5);c.strokeStyle='#000b';c.lineWidth=r*.62;c.stroke();c.strokeStyle='#fff';c.lineWidth=r*.36;c.stroke()}c.restore()}
 /* ================= Version ================= */
 let TESTG=false;
-const VERSION='2.6',NETZV=5,PK=k=>istB2(k)?7:istNeu(k)?6:NETZV,pOk=p=>p===5||p===6||p===7; // NETZV zählt nur hoch, wenn zwei Handys sonst nicht mehr zueinander passen
+const VERSION='2.7',NETZV=5,PK=k=>istB2(k)?7:istNeu(k)?6:NETZV,pOk=p=>p===5||p===6||p===7; // NETZV zählt nur hoch, wenn zwei Handys sonst nicht mehr zueinander passen
 const vZahl=v=>String(v||'0').split('.').reduce((a,b)=>a*1000+(b|0),0);
 function verZeigen(){if(TESTG){$('ver').textContent='Vorschau: Alle Gäste sind da, gespeichert wird nichts. Zum Beenden neu laden.';return}const n=Object.values(DA).reduce((a,d)=>vZahl(d.vs)>vZahl(a)?d.vs:a,VERSION),e=$('ver');e.textContent=n==VERSION?'Version '+VERSION:`Version ${VERSION}. Neu ist ${n}: App schließen und neu öffnen`;e.classList.toggle('alt_',n!=VERSION)}
 const verPasst=o=>pOk(o.p),verText=(n,v)=>`Eure Versionen passen nicht zusammen: ${n} hat ${v?'Version '+v:'eine ältere Version'}, du hast ${VERSION}. Schließt beide die App und öffnet sie neu, bis bei beiden dieselbe Nummer steht.`;
